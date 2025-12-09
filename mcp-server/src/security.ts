@@ -17,7 +17,7 @@ export async function findLineNumbers(
     snippet: string;
   },
   dependencies: { fs: typeof fs; path: typeof path } = { fs, path }
-): Promise<CallToolResult> {
+): Promise<any> {
   try {
     const CWD = process.cwd();
     const safeFilePath = await dependencies.fs.realpath(

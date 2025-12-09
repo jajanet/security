@@ -30,7 +30,7 @@ server.tool(
       .string()
       .describe('The code snippet to search for inside the file.'),
   },
-  (input) => findLineNumbers(input, { fs, path })
+  (input: any) => findLineNumbers(input, { fs, path })
 );
 
 server.tool(
@@ -60,7 +60,7 @@ server.registerPrompt(
       content: z.string().describe('The content of the note entry to add.'),
     },
   },
-  ({ notePath, content }) => ({
+  ({ notePath, content } : {notePath: string; content: string}) => ({
     messages: [
       {
         role: 'user',
